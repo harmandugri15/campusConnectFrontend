@@ -22,7 +22,7 @@ export default function Predict() {
   const [form, setForm] = useState(emptyForm);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [slow, setSlow] = useState(false);
 
 
   function handleChange(e) {
@@ -38,7 +38,10 @@ export default function Predict() {
       setError('Please fill every field');
       return;
     }
-    setLoading(true);
+     clearTimeout(slowTimer);
+      setSlow(false);
+      setLoading(false);
+
     try {
       const res = await fetch(`${ML_URL}/predict`, {
         method: 'POST',
@@ -115,6 +118,12 @@ export default function Predict() {
           {loading ? 'Predicting...' : 'Predict'}
         </button>
       </form>
+      {loading && slow && (
+        <p className='muted'>
+          Waking up the server (free hosting sleeps when idle). This can take up to a minute...
+        </p>
+      )}
+
  {error && <p role='alert' className='error'>{error}</p>}
 
 
