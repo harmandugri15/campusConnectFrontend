@@ -76,69 +76,69 @@ export default function Predict() {
 
   return (
     <main className='container'>
-      <h1>Placement Predictor</h1>
-      <p className='muted'>
-        Demo only. The model is trained on made-up data. Never use a model like this
-        to make real decisions about people.
-      </p>
-
-
-      <form className='form' onSubmit={handleSubmit}>
-        <label>CGPA (0 to 10)
-          <input
-            type='number'
-            step='0.1'
-            name='cgpa'
-            value={form.cgpa}
-            onChange={handleChange}
-          />
-        </label>
-        <label>Internships (whole number)
-          <input
-            type='number'
-            name='internships'
-            value={form.internships}
-            onChange={handleChange}
-          />
-        </label>
-        <label>Projects (whole number)
-          <input
-            type='number'
-            name='projects'
-            value={form.projects}
-            onChange={handleChange}
-          />
-        </label>
-        <label>Coding score (0 to 100)
-          <input
-            type='number'
-            name='coding_score'
-            value={form.coding_score}
-            onChange={handleChange}
-          />
-        </label>
-        <button type='submit' disabled={loading}>
-          {loading ? 'Predicting...' : 'Predict'}
-        </button>
-      </form>
-      {loading && slow && (
+      <div className='form-shell'>
+        <h1>Placement Predictor</h1>
         <p className='muted'>
-          Waking up the server (free hosting sleeps when idle). This can take up to a minute...
+          Demo only. The model is trained on made-up data. Never use a model like this
+          to make real decisions about people.
         </p>
-      )}
 
- {error && <p role='alert' className='error'>{error}</p>}
+        <form className='form' onSubmit={handleSubmit}>
+          <label>CGPA (0 to 10)
+            <input
+              type='number'
+              step='0.1'
+              name='cgpa'
+              value={form.cgpa}
+              onChange={handleChange}
+            />
+          </label>
+          <label>Internships (whole number)
+            <input
+              type='number'
+              name='internships'
+              value={form.internships}
+              onChange={handleChange}
+            />
+          </label>
+          <label>Projects (whole number)
+            <input
+              type='number'
+              name='projects'
+              value={form.projects}
+              onChange={handleChange}
+            />
+          </label>
+          <label>Coding score (0 to 100)
+            <input
+              type='number'
+              name='coding_score'
+              value={form.coding_score}
+              onChange={handleChange}
+            />
+          </label>
+          <button type='submit' disabled={loading}>
+            {loading ? 'Predicting...' : 'Predict'}
+          </button>
+        </form>
+        {loading && slow && (
+          <p className='muted'>
+            Waking up the server (free hosting sleeps when idle). This can take up to a minute...
+          </p>
+        )}
 
+        {error && <p role='alert' className='error'>{error}</p>}
 
-      {result && (
-        <article className='card result'>
-          <h2>{percent}% chance: {result.label}</h2>
-          <div className='bar'>
-            <div className='bar-fill' style={{ width: `${percent}%` }} />
-          </div>
-          <p className='muted'>Answered by model {result.model_version}</p>
-        </article>
-      )}
+        {result && (
+          <article className='card result'>
+            <h2>{percent}% chance: {result.label}</h2>
+            <div className='bar'>
+              <div className='bar-fill' style={{ width: `${percent}%` }} />
+            </div>
+            <p className='muted'>Answered by model {result.model_version}</p>
+          </article>
+        )}
+      </div>
     </main>
   );
 }
