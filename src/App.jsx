@@ -51,6 +51,10 @@ export default function App() {
           <Route path='*' element={<main className='container'><p>Page not found</p></main>} />
         </Routes>
       </Suspense>
+      <footer className='footer'>
+        <span>CampusConnect · Full-Stack &amp; ML Microservice</span>
+        <span className='muted'>React · Express · PostgreSQL · FastAPI</span>
+      </footer>
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { getEvents, getMyRsvps, rsvpEvent, cancelRsvp } from '../api';
 import { useAuth } from '../AuthContext';
 import EventCard from '../components/EventCard';
@@ -70,50 +71,85 @@ export default function Home() {
 
   return (
     <main className='container'>
-      <h1>CampusConnect</h1>
-      <p className='muted'>Discover and RSVP to campus events</p>
-
-      <section className='stats'>
-        <StatCard label='Total events' value={events.length} />
-        <StatCard label='Showing' value={filtered.length} />
-        <StatCard label='My RSVPs' value={myIds.length} />
-      </section>
-
-      <section className='controls'>
-        <input
-          type='text'
-          placeholder='Search events...'
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          aria-label='Search events'
-        />
-        <div>
-          {categories.map((c) => (
-            <button
-              key={c}
-              className={c === category ? 'chip active' : 'chip'}
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
+      <section className='hero'>
+        <span className='hero-pill'>CampusConnect Platform</span>
+        <h1>Events, RSVPs &amp; Placement Insights in One Place.</h1>
+        <p className='hero-sub'>
+          Discover tech talks, cultural fests, and sports meets across campus—or test your
+          readiness with our live ML Placement Predictor.
+        </p>
+        <div className='hero-actions'>
+          <a href='#events' className='btn-primary'>Explore Events</a>
+          <Link to='/predict' className='btn-secondary'>Placement Predictor</Link>
         </div>
       </section>
 
-      {filtered.length === 0 ? (
-        <p>No events found.</p>
-      ) : (
-        <section className='grid'>
-          {filtered.map((e) => (
-            <EventCard
-              key={e.id}
-              event={e}
-              isRegistered={myIds.includes(e.id)}
-              onToggle={user ? toggleRegister : null}
-            />
-          ))}
+      <section className='features'>
+        <article className='feature-card'>
+          <span className='badge'>01 · Events</span>
+          <h3>Curated Campus Feed</h3>
+          <p className='muted'>Filter by Tech, Cultural, or Sports and search upcoming sessions in real time.</p>
+        </article>
+        <article className='feature-card'>
+          <span className='badge'>02 · RSVPs</span>
+          <h3>One-Click Seat Tracking</h3>
+          <p className='muted'>Reserve or cancel your spot instantly with live seat availability.</p>
+        </article>
+        <article className='feature-card'>
+          <span className='badge'>03 · ML Service</span>
+          <h3>Placement Predictor</h3>
+          <p className='muted'>Powered by a FastAPI scikit-learn microservice for instant demo predictions.</p>
+        </article>
+      </section>
+
+      <section id='events' className='events-section'>
+        <div className='section-head'>
+          <h2>Upcoming Events</h2>
+          <p className='muted'>Discover and RSVP to campus events</p>
+        </div>
+
+        <section className='stats'>
+          <StatCard label='Total events' value={events.length} />
+          <StatCard label='Showing' value={filtered.length} />
+          <StatCard label='My RSVPs' value={myIds.length} />
         </section>
-      )}
+
+        <section className='controls'>
+          <input
+            type='text'
+            placeholder='Search events...'
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            aria-label='Search events'
+          />
+          <div>
+            {categories.map((c) => (
+              <button
+                key={c}
+                className={c === category ? 'chip active' : 'chip'}
+                onClick={() => setCategory(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {filtered.length === 0 ? (
+          <p>No events found.</p>
+        ) : (
+          <section className='grid'>
+            {filtered.map((e) => (
+              <EventCard
+                key={e.id}
+                event={e}
+                isRegistered={myIds.includes(e.id)}
+                onToggle={user ? toggleRegister : null}
+              />
+            ))}
+          </section>
+        )}
+      </section>
     </main>
   );
 }
