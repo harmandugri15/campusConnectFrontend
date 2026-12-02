@@ -79,7 +79,7 @@ export default function Home() {
           readiness with our live ML Placement Predictor.
         </p>
         <div className='hero-actions'>
-          <a href='#events' className='btn-primary'>Explore Events</a>
+          <a href='#events' className='btn-primary'>View Available Events ↓</a>
           <Link to='/predict' className='btn-secondary'>Placement Predictor</Link>
         </div>
       </section>

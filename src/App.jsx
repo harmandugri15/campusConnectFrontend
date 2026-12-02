@@ -52,8 +52,21 @@ export default function App() {
         </Routes>
       </Suspense>
       <footer className='footer'>
-        <span>CampusConnect · Full-Stack &amp; ML Microservice</span>
-        <span className='muted'>React · Express · PostgreSQL · FastAPI</span>
+        <div className='footer-inner'>
+          <div>
+            <strong className='footer-brand'>CampusConnect</strong>
+            <p className='muted'>Campus events, instant RSVPs, and ML placement insights.</p>
+          </div>
+          <div className='footer-links'>
+            <Link to='/'>Home</Link>
+            <a href='/#events'>Available Events</a>
+            <Link to='/predict'>Placement Predictor</Link>
+            {!user && <Link to='/login'>Login</Link>}
+          </div>
+          <div className='footer-meta'>
+            <span className='muted'>React · Express · PostgreSQL · FastAPI</span>
+          </div>
+        </div>
       </footer>
     </>
   );
