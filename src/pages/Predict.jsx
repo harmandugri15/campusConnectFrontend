@@ -22,6 +22,7 @@ export default function Predict() {
   const [form, setForm] = useState(emptyForm);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
 
 
@@ -38,16 +39,16 @@ export default function Predict() {
       setError('Please fill every field');
       return;
     }
-     clearTimeout(slowTimer);
-      setSlow(false);
-      setLoading(false);
+    setLoading(true);
+    setSlow(false);
+    const slowTimer = setTimeout(() => setSlow(true), 4000);
 
     try {
       const res = await fetch(`${ML_URL}/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-  cgpa: Number(form.cgpa),
+          cgpa: Number(form.cgpa),
           internships: Number(form.internships),
           projects: Number(form.projects),
           coding_score: Number(form.coding_score),
@@ -63,6 +64,8 @@ export default function Predict() {
           : err.message
       );
     } finally {
+      clearTimeout(slowTimer);
+      setSlow(false);
       setLoading(false);
     }
   }
