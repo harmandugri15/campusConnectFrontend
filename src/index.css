@@ -199,10 +199,44 @@ h1, h2, h3 { letter-spacing: -0.025em; color: var(--text); }
 .feature-card h3 { margin: 12px 0 6px; font-size: 17px; }
 .feature-card p { margin: 0; }
 
-.events-section { padding-top: 12px; }
-.section-head { margin-bottom: 14px; }
-.section-head h2 { margin: 0 0 4px; font-size: 26px; }
-.section-head p { margin: 0; }
+.events-section {
+  padding: 36px 28px;
+  border-radius: 28px;
+  background: linear-gradient(155deg, #f8fafc 0%, #eaeff6 58%, #fef3c7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 24px 48px -16px rgba(0, 0, 0, 0.65),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  color: #09090b;
+}
+.events-section .section-head { margin-bottom: 16px; }
+.events-section .section-head h2 { margin: 0 0 4px; font-size: 26px; color: #09090b; }
+.events-section .section-head p,
+.events-section > p { color: #52525b; }
+.events-section .controls input {
+  background: #ffffff;
+  color: #09090b;
+  border: 1px solid rgba(9, 9, 11, 0.12);
+  box-shadow:
+    inset 2px 3px 6px rgba(15, 23, 42, 0.08),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+}
+.events-section .controls input::placeholder { color: #71717a; }
+.events-section .chip {
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid rgba(9, 9, 11, 0.12);
+  box-shadow:
+    0 6px 14px -4px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+.events-section .chip:hover { color: #09090b; border-color: rgba(9, 9, 11, 0.28); }
+.events-section .chip.active {
+  background: #09090b;
+  color: #fafafa;
+  border-color: #09090b;
+  box-shadow: 0 8px 18px -4px rgba(9, 9, 11, 0.35);
+}
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0 24px; }
 .stat {
