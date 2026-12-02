@@ -25,18 +25,40 @@ export default function Login() {
 
   return (
     <main className='container'>
-      <h1>Login</h1>
-      <form className='form' onSubmit={handleSubmit}>
-        <label>Email
-          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label>Password
-          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Logging in...' : 'Login'}</button>
-        <p>New here? <Link to='/register'>Create an account</Link></p>
-      </form>
+      <div className='split-page'>
+        <div className='split-left'>
+          <span className='hero-pill'>Student &amp; Admin Portal</span>
+          <h1>Welcome Back</h1>
+          <p className='muted'>Sign in to RSVP to campus events and manage your bookings.</p>
+          <form className='form' onSubmit={handleSubmit}>
+            <label>Email
+              <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
+            </label>
+            <label>Password
+              <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
+            </label>
+            {error && <p role='alert' className='error'>{error}</p>}
+            <button type='submit' disabled={saving}>{saving ? 'Logging in...' : 'Login'}</button>
+            <p>New here? <Link to='/register'>Create an account</Link></p>
+          </form>
+        </div>
+
+        <aside className='split-right'>
+          <div className='aside-card aside-teal'>
+            <span className='badge'>CampusConnect Access</span>
+            <h2>Everything in One Account</h2>
+            <p>
+              Log in once to reserve seats, track upcoming workshops, and manage your campus schedule.
+            </p>
+            <ul className='aside-list'>
+              <li>One-click RSVP &amp; instant seat confirmation</li>
+              <li>Personal RSVP counter on the Events page</li>
+              <li>Admin dashboard access for club organizers</li>
+            </ul>
+            <Link to='/events' className='btn-white'>Browse Events →</Link>
+          </div>
+        </aside>
+      </div>
     </main>
   );
 }

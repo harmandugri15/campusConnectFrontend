@@ -76,68 +76,95 @@ export default function Predict() {
 
   return (
     <main className='container'>
-      <div className='form-shell'>
-        <h1>Placement Predictor</h1>
-        <p className='muted'>
-          Demo only. The model is trained on made-up data. Never use a model like this
-          to make real decisions about people.
-        </p>
-
-        <form className='form' onSubmit={handleSubmit}>
-          <label>CGPA (0 to 10)
-            <input
-              type='number'
-              step='0.1'
-              name='cgpa'
-              value={form.cgpa}
-              onChange={handleChange}
-            />
-          </label>
-          <label>Internships (whole number)
-            <input
-              type='number'
-              name='internships'
-              value={form.internships}
-              onChange={handleChange}
-            />
-          </label>
-          <label>Projects (whole number)
-            <input
-              type='number'
-              name='projects'
-              value={form.projects}
-              onChange={handleChange}
-            />
-          </label>
-          <label>Coding score (0 to 100)
-            <input
-              type='number'
-              name='coding_score'
-              value={form.coding_score}
-              onChange={handleChange}
-            />
-          </label>
-          <button type='submit' disabled={loading}>
-            {loading ? 'Predicting...' : 'Predict'}
-          </button>
-        </form>
-        {loading && slow && (
+      <div className='split-page'>
+        <div className='split-left'>
+          <span className='hero-pill'>FastAPI · scikit-learn</span>
+          <h1>Placement Predictor</h1>
           <p className='muted'>
-            Waking up the server (free hosting sleeps when idle). This can take up to a minute...
+            Demo only. The model is trained on made-up data. Never use a model like this
+            to make real decisions about people.
           </p>
-        )}
 
-        {error && <p role='alert' className='error'>{error}</p>}
+          <form className='form' onSubmit={handleSubmit}>
+            <label>CGPA (0 to 10)
+              <input
+                type='number'
+                step='0.1'
+                name='cgpa'
+                value={form.cgpa}
+                onChange={handleChange}
+              />
+            </label>
+            <label>Internships (whole number)
+              <input
+                type='number'
+                name='internships'
+                value={form.internships}
+                onChange={handleChange}
+              />
+            </label>
+            <label>Projects (whole number)
+              <input
+                type='number'
+                name='projects'
+                value={form.projects}
+                onChange={handleChange}
+              />
+            </label>
+            <label>Coding score (0 to 100)
+              <input
+                type='number'
+                name='coding_score'
+                value={form.coding_score}
+                onChange={handleChange}
+              />
+            </label>
+            <button type='submit' disabled={loading}>
+              {loading ? 'Predicting...' : 'Predict'}
+            </button>
+          </form>
+          {loading && slow && (
+            <p className='muted'>
+              Waking up the server (free hosting sleeps when idle). This can take up to a minute...
+            </p>
+          )}
 
-        {result && (
-          <article className='card result'>
-            <h2>{percent}% chance: {result.label}</h2>
-            <div className='bar'>
-              <div className='bar-fill' style={{ width: `${percent}%` }} />
-            </div>
-            <p className='muted'>Answered by model {result.model_version}</p>
-          </article>
-        )}
+          {error && <p role='alert' className='error'>{error}</p>}
+
+          {result && (
+            <article className='card result'>
+              <h2>{percent}% chance: {result.label}</h2>
+              <div className='bar'>
+                <div className='bar-fill' style={{ width: `${percent}%` }} />
+              </div>
+              <p className='muted'>Answered by model {result.model_version}</p>
+            </article>
+          )}
+        </div>
+
+        <aside className='split-right'>
+          <div className='aside-card aside-teal'>
+            <span className='badge'>Live Microservice</span>
+            <h2>How the Predictor Works</h2>
+            <p>
+              Your inputs are validated with Pydantic and scored in real time by our containerized
+              Python ML service.
+            </p>
+            <ul className='aside-list'>
+              <li><strong>CGPA:</strong> Academic scale from 0.0 to 10.0</li>
+              <li><strong>Internships:</strong> Completed industry internships</li>
+              <li><strong>Projects:</strong> Hands-on portfolio builds</li>
+              <li><strong>Coding Score:</strong> Assessment score from 0 to 100</li>
+            </ul>
+          </div>
+          <div className='aside-card aside-aqua'>
+            <h3>Responsible AI Note</h3>
+            <p className='muted'>
+              This model is trained on synthetic CampusConnect data for classroom MLOps demos—never
+              use it for real hiring or admissions decisions.
+            </p>
+          </div>
+        </aside>
       </div>
     </main>
   );
