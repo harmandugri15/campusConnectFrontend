@@ -36,8 +36,8 @@ body {
   background-color: var(--bg);
   background-image:
     radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.16), transparent 36%),
-    radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.14), transparent 38%),
-    radial-gradient(circle at 78% 84%, rgba(139, 92, 246, 0.16), transparent 40%),
+    radial-gradient(circle at 86% 24%, rgba(56, 248, 142, 0.14), transparent 38%),
+    radial-gradient(circle at 78% 84%, rgba(92, 246, 123, 0.16), transparent 40%),
     radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(145deg, #0f172a 0%, #1e1b4b 46%, #172554 78%, #1e293b 100%);
   background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 100% 100%;
