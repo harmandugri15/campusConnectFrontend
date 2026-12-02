@@ -26,12 +26,12 @@ export default function Register() {
 
   return (
     <main className='container'>
-      <div className='split-page'>
-        <div className='split-left'>
+      <div className='bento-grid'>
+        <section className='bento-tile bento-form-tile'>
           <span className='hero-pill'>Join CampusConnect</span>
           <h1>Create account</h1>
           <p className='muted'>Get started in seconds to RSVP to events across campus.</p>
-          <form className='form' onSubmit={handleSubmit}>
+          <form className='bento-form' onSubmit={handleSubmit}>
             <label>Name
               <input value={name} onChange={(e) => setName(e.target.value)} />
             </label>
@@ -43,25 +43,37 @@ export default function Register() {
             </label>
             {error && <p role='alert' className='error'>{error}</p>}
             <button type='submit' disabled={saving}>{saving ? 'Creating...' : 'Register'}</button>
-            <p>Already have an account? <Link to='/login'>Login</Link></p>
+            <p className='bento-switch'>Already have an account? <Link to='/login'>Login</Link></p>
           </form>
-        </div>
+        </section>
 
-        <aside className='split-right'>
-          <div className='aside-card aside-aqua'>
-            <span className='badge'>Student Membership</span>
-            <h2>Why Sign Up?</h2>
-            <p className='muted'>
-              Your CampusConnect account keeps all your club registrations and seat confirmations
-              in one place.
-            </p>
-            <ul className='aside-list'>
-              <li>Instant RSVP for Tech, Cultural &amp; Sports events</li>
-              <li>Track remaining seats in real time</li>
-              <li>Cancel or update your RSVP anytime</li>
-            </ul>
-          </div>
-        </aside>
+        <section className='bento-tile aside-teal bento-wide'>
+          <span className='badge'>Student Membership</span>
+          <h2>Why Sign Up?</h2>
+          <p>
+            Your CampusConnect account keeps all your club registrations and seat confirmations
+            in one place.
+          </p>
+          <ul className='aside-list'>
+            <li>Instant RSVP for Tech, Cultural &amp; Sports events</li>
+            <li>Track remaining seats in real time</li>
+            <li>Cancel or update your RSVP anytime</li>
+          </ul>
+        </section>
+
+        <section className='bento-tile aside-aqua bento-half'>
+          <span className='bento-kicker'>Campus Clubs</span>
+          <h3>Events Every Week</h3>
+          <p className='muted'>Workshops, hackathons, cultural fests, and sports meets in one feed.</p>
+          <Link to='/events' className='card-cta'>Browse Events →</Link>
+        </section>
+
+        <section className='bento-tile bento-white bento-half'>
+          <span className='badge'>FastAPI ML</span>
+          <h3>Placement Predictor</h3>
+          <p className='muted'>Try our live scikit-learn placement probability demo anytime.</p>
+          <Link to='/predict' className='bento-link'>Open Predictor →</Link>
+        </section>
       </div>
     </main>
   );
