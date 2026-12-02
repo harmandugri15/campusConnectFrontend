@@ -23,7 +23,7 @@ export default function EventDetails() {
   async function handleDelete() {
     try {
       await deleteEvent(id);
-      navigate('/');
+      navigate('/events');
     } catch (err) {
       setError(err.message);
     }
@@ -34,7 +34,7 @@ export default function EventDetails() {
 
   return (
     <main className='container'>
-      <Link to='/'>Back to events</Link>
+      <Link to='/events'>← Back to events</Link>
       <article className='card details'>
         <span className='badge'>{event.category}</span>
         <h1>{event.title}</h1>

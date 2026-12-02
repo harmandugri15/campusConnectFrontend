@@ -1,6 +1,7 @@
 import Predict from './pages/Predict';
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
+import Landing from './pages/Landing';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './AuthContext';
@@ -19,6 +20,7 @@ export default function App() {
       <nav className='nav'>
         <Link to='/predict'>Placement Predictor</Link>
         <Link to='/'>Home</Link>
+        <Link to='/events'>Events</Link>
         {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
         <span className='spacer' />
         {user ? (
@@ -35,7 +37,8 @@ export default function App() {
       </nav>
       <Suspense fallback={<main className='container'><p>Loading page...</p></main>}>
         <Routes>
-          <Route path='/' element={<Home />} />
+          <Route path='/' element={<Landing />} />
+          <Route path='/events' element={<Home />} />
           <Route path='/events/:id' element={<EventDetails />} />
           <Route
             path='/create'
@@ -59,7 +62,7 @@ export default function App() {
           </div>
           <div className='footer-links'>
             <Link to='/'>Home</Link>
-            <a href='/#events'>Available Events</a>
+            <Link to='/events'>Available Events</Link>
             <Link to='/predict'>Placement Predictor</Link>
             {!user && <Link to='/login'>Login</Link>}
           </div>

@@ -24,7 +24,7 @@ export default function CreateEvent() {
       setSaving(true);
       setError('');
       await createEvent({ ...form, seats: Number(form.seats), registered: 0 });
-      navigate('/');
+      navigate('/events');
     } catch (err) {
       setError(err.message);
       setSaving(false);
